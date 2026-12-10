@@ -61,6 +61,7 @@ pour la production. Posez-le dans `TECHNAS_SECRET`.
 | `t.accounts.users` | `resolve`, `get`, `list`, `setRoles`, `disable`, `enable`, `revokeSessions` |
 | `t.accounts.roles` / `t.accounts.tokens` | `list`, `declare` / `verify` |
 | `t.accounts.config()` | Ce que votre app branche pour connecter ses utilisateurs |
+| `t.beautygo` (aperçu) | BeautyGo dans vos propres écrans : `asUser(jeton)` puis `me` (`get`, `update`, `unlink`), `link` (`request`, `confirm`), `bookings` (`create`, `list`, `get`, `cancel`, `reschedule`, `payDeposit`), `api` (tout le compte par les routes que les apps BeautyGo appellent, dans le catalogue fermé `beautygoRoutes`) ; `verifyWebhook`. Les routes sont spécifiées, pas encore ouvertes : un appel répond `not_found` |
 
 Chaque produit garde sa documentation : [paiements](https://github.com/Technas-Organization/technas-pay-dart#readme),
 [comptes](https://github.com/Technas-Organization/technas-accounts-dart/blob/main/README.fr.md). La référence complète de l'API est dans

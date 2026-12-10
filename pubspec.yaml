@@ -1,6 +1,6 @@
 name: technas
 description: Technas. Payments and user accounts behind one client and one secret. The full package; technas_pay and technas_accounts are the thin ones.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/Technas-Organization/technas-dart
 publish_to: none
 
@@ -9,6 +9,7 @@ environment:
 
 # The full package depends on the thin ones, never the reverse.
 dependencies:
+  crypto: ^3.0.3
   http: ^1.2.0
   technas_accounts:
     git:

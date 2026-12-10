@@ -17,8 +17,11 @@ import 'package:http/http.dart' as http;
 import 'package:technas_accounts/technas_accounts.dart';
 import 'package:technas_pay/technas_pay.dart';
 
+import 'src/beautygo.dart';
+
 export 'package:technas_accounts/technas_accounts.dart' hide Json, defaultBaseUrl, sdkVersion;
 export 'package:technas_pay/technas_pay.dart';
+export 'src/beautygo.dart';
 
 class Technas {
   /// [secret]: otherwise read from `TECHNAS_SECRET` (then `TECHNAS_PAY_SECRET`).
@@ -43,6 +46,12 @@ class Technas {
   late final TechnasAccounts accounts = _baseUrl == null
       ? TechnasAccounts(secret: _resolved, httpClient: _http)
       : TechnasAccounts(secret: _resolved, httpClient: _http, baseUrl: _baseUrl);
+
+  /// BeautyGo behind your own screens (preview): `asUser(token)` then `me`, `link`, `bookings`,
+  /// `api`; `verifyWebhook`.
+  late final Beautygo beautygo = _baseUrl == null
+      ? Beautygo(secret: _resolved, httpClient: _http)
+      : Beautygo(secret: _resolved, httpClient: _http, baseUrl: _baseUrl);
 }
 
 /// `t.pay`: the thin `technas_pay` client, grouped by resource. Nothing is reimplemented:
