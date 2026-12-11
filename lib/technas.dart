@@ -5,6 +5,7 @@
 /// final payment = await t.pay.payments.create(amount: 5000, reference: 'order-42',
 ///     customer: {'email': 'awa@example.com'}, returnUrl: 'https://shop.example/thanks');
 /// final user = await t.accounts.users.resolve(phone: '+22890123456', proof: Proof.verified);
+/// await t.whatsapp.flows.put(phoneNumberId, flow);
 /// ```
 ///
 /// The FULL package: it depends on the thin ones (`technas_pay`, `technas_accounts`) and adds
@@ -17,8 +18,11 @@ import 'package:http/http.dart' as http;
 import 'package:technas_accounts/technas_accounts.dart';
 import 'package:technas_pay/technas_pay.dart';
 
+import 'src/whatsapp.dart';
+
 export 'package:technas_accounts/technas_accounts.dart' hide Json, defaultBaseUrl, sdkVersion;
 export 'package:technas_pay/technas_pay.dart';
+export 'src/whatsapp.dart';
 
 class Technas {
   /// [secret]: otherwise read from `TECHNAS_SECRET` (then `TECHNAS_PAY_SECRET`).
@@ -43,6 +47,11 @@ class Technas {
   late final TechnasAccounts accounts = _baseUrl == null
       ? TechnasAccounts(secret: _resolved, httpClient: _http)
       : TechnasAccounts(secret: _resolved, httpClient: _http, baseUrl: _baseUrl);
+
+  /// Your WhatsApp numbers and their conversation flows. Created the first time you touch it.
+  late final TechnasWhatsApp whatsapp = _baseUrl == null
+      ? TechnasWhatsApp(secret: _resolved, httpClient: _http)
+      : TechnasWhatsApp(secret: _resolved, httpClient: _http, baseUrl: _baseUrl);
 }
 
 /// `t.pay`: the thin `technas_pay` client, grouped by resource. Nothing is reimplemented:
