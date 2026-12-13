@@ -1,0 +1,17 @@
+# technas (Dart)
+
+> SDK côté serveur de Technas, paquet complet : un client, un secret (`TECHNAS_SECRET`), deux produits. `pay` encaisse du mobile money en Afrique et des paiements par carte, rembourse et recharge le solde ; `accounts` retrouve ou crée les comptes des utilisateurs, vérifie leurs jetons et gère leurs rôles. Les parcours WhatsApp, l'IA et la voix ne sont pas dans ce paquet (SDK Node et Python).
+
+Agents de code : lisez d'abord AGENTS.md, puis celui de chaque produit ([AGENTS.md de `technas_pay`](https://github.com/Technas-Organization/technas-pay-dart/blob/main/AGENTS.md), [AGENTS.md de `technas_accounts`](https://github.com/Technas-Organization/technas-accounts-dart/blob/main/AGENTS.md)).
+
+Installer : dans `pubspec.yaml`, `technas:` avec `git: { url: https://github.com/Technas-Organization/technas-dart.git, ref: v0.1.0 }`. `tps_test_…` pour le bac à sable, `tps_live_…` pour la production. Côté serveur seulement.
+
+Paiements : `t.pay.payments.create(amount: 5000, reference: 'commande-42', customer: {'email': …, 'name': …}, returnUrl: …)` rend `payment.checkoutUrl` ; la commande n'est payée que sur l'avis signé `payment.completed` (`t.pay.webhooks.handle(rawBody, signature, WebhookHandlers(onCompleted: …))`, `t.pay.webhooks.verify(rawBody, signature)`) ; `t.pay.payments.get(id)`, `t.pay.payments.getByReference(reference)`, `t.pay.payments.list(limit: 20)`, `t.pay.payments.cancel(id)`, `t.pay.payments.refund(id, amount: ?)`, `t.pay.refunds.get(id)`, `t.pay.balance.get()`, `t.pay.balance.topUp(amount: 20000, currency: 'XOF')` ; le reste par `t.pay.client`.
+
+Comptes : `t.accounts.users.resolve(phone: '+22890123456', proof: Proof.verified)`, `t.accounts.tokens.verify(token)`, `t.accounts.users.get(id)`, `t.accounts.users.list(search: …)`, `t.accounts.users.setRoles(id, roles)`, `t.accounts.users.disable(id)`, `t.accounts.users.enable(id)`, `t.accounts.users.revokeSessions(id)`, `t.accounts.roles.declare(roles)`, `t.accounts.roles.list()`, `t.accounts.config()`.
+
+Pas dans ce paquet : parcours WhatsApp, IA, voix (SDK Node ou Python). Dans aucun SDK : les appels téléphoniques.
+
+- [AGENTS.md](AGENTS.md) : règles pour un agent de code, recettes par besoin
+- [README.md](README.md) : guide (anglais) ; [README.fr.md](README.fr.md) : guide (français)
+- [lib/technas.dart](lib/technas.dart) : le client complet
